@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAI Protocol Demo</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <style>
+    .section { border: 1px solid #ddd; padding: 16px; margin: 16px 0; border-radius: 8px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .row input { min-width: 280px; padding: 8px; }
+    .row button { padding: 8px 12px; }
+    .muted { color: #666; font-size: 0.9em; }
+    .badge { display: inline-block; background: #f1f5f9; padding: 2px 8px; border-radius: 999px; margin-left: 8px; font-size: 12px; }
+    #log { white-space: pre-wrap; background: #0b1020; color: #d1e7ff; padding: 12px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; max-height: 240px; overflow: auto; }
+    .ok { color: #10b981; }
+    .warn { color: #f59e0b; }
+    .err { color: #ef4444; }
+    .steps { list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+    .steps li { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; font-size: 14px; }
+    .steps li.active { border-color: #3b82f6; background: #eff6ff; }
+    .steps li.done { border-color: #10b981; background: #ecfdf5; }
+    .steps li.error { border-color: #ef4444; background: #fee2e2; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-container"><a href="index.html"><img src="https://68d6c199b14a5d1a268091de634a5931.cdn.bubble.io/cdn-cgi/image/w=128,h=128,f=auto,dpr=2,fit=contain/f1745257325083x358302072351750460/ChatGPT_Image_Apr_16__2025__01_24_27_PM-removebg-preview.png" alt="AAI Logo" class="logo-image"></a></div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="platform-architects.html">Platform Architects</a></li>
+        <li><a href="governance.html">Governance</a></li>
+        <li><a class="badge" href="#" onclick="location.reload()">Demo</a></li>
+      </ul>
+    </nav>
+  </header>
+  <hr>
+
+  <main class="container" style="max-width: 1100px; margin: 0 auto;">
+    <section class="section">
+      <h2>Wallet & Network</h2>
+      <div class="row">
+        <button id="btn-connect">Connect Wallet</button>
+        <div id="account" class="muted">Not connected</div>
+      </div>
+      <div class="row">
+        <label>RPC URL</label>
+        <input id="rpcUrl" placeholder="http://127.0.0.1:8545" />
+        <label>Chain ID</label>
+        <input id="chainId" placeholder="31337" />
+        <button id="btn-save-network">Save Network</button>
+        <button id="btn-switch-network">Switch to Local Chain</button>
+      </div>
+      <div class="muted">If using Anvil, start it with: anvil --chain-id 31337</div>
+    </section>
+
+    <section class="section">
+      <h2>Addresses</h2>
+      <div class="row"><input id="addr-protocol" placeholder="AAIProtocol address" /><input id="addr-registry" placeholder="SovereignRegistry address" /></div>
+      <div class="row"><input id="addr-factory" placeholder="AAILLCFactory address" /><input id="addr-escrow" placeholder="SFFEscrowVesting address" /></div>
+      <div class="row"><input id="addr-exchange" placeholder="DAZExchangeStub address" /></div>
+      <div class="row"><button id="btn-save-addrs">Save Addresses</button><button id="btn-load-addrs">Load from LocalStorage</button><button id="btn-load-json">Load addresses.json</button><button id="btn-wire-registry">Wire Registry</button></div>
+      <div class="muted">Paste deployed addresses here. They are saved to LocalStorage for convenience.</div>
+    </section>
+
+    <section class="section">
+      <h2>Guided Demo</h2>
+      <ol id="steps" class="steps">
+        <li id="step-connect">Connect wallet</li>
+        <li id="step-load">Load addresses</li>
+        <li id="step-govern">Record Host Agreement</li>
+        <li id="step-llc">Create LLC</li>
+        <li id="step-token">Issue token, whitelist, mint</li>
+        <li id="step-exchange">List, KYC, approve, trade</li>
+      </ol>
+      <div class="row"><button id="btn-run-guided">Run Guided Demo</button></div>
+      <div class="muted">This will execute Script A end-to-end on your local chain (≈30s).</div>
+    </section>
+
+    <section class="section">
+      <h2>Script A — Governance: Register Host Agreement</h2>
+      <div class="row">
+        <input id="docHashInput" placeholder="Host Agreement text to hash (or bytes32)" />
+        <button id="btn-register-host">Register Host Agreement</button>
+      </div>
+      <div class="muted">This will propose → vote (State & Public) → enact via AAIProtocol, then record in SovereignRegistry.</div>
+    </section>
+
+    <section class="section">
+      <h2>Script A — Governance: Create AAI LLC</h2>
+      <div class="row"><input id="founderHashInput" placeholder="Founder text to hash (or bytes32)" /></div>
+      <div class="row"><input id="holdingVCInput" placeholder="Holding Wallet VC bytes (hex or text)" /></div>
+      <div class="row"><input id="controllerInput" placeholder="Controller (defaults to connected account)" /></div>
+      <div class="row"><button id="btn-create-llc">Create AAI LLC</button><span id="latestLLC" class="badge"></span></div>
+      <div class="muted">This will propose → vote → enact via AAIProtocol, which calls AAILLCFactory.create().</div>
+    </section>
+
+    <section class="section">
+      <h2>Token — Issue, Whitelist, Mint</h2>
+      <div class="row"><input id="llcAddrInput" placeholder="AAILLC address (or leave empty to use latest)" /></div>
+      <div class="row"><button id="btn-issue-token">Issue Security Token</button><span id="latestToken" class="badge"></span></div>
+      <div class="row"><input id="kycAddrInput" placeholder="Address to whitelist in token" /><button id="btn-token-kyc">Whitelist</button></div>
+      <div class="row"><input id="mintToInput" placeholder="Mint to address" /><input id="mintAmtInput" placeholder="Amount (ether units)" /><button id="btn-mint">Mint</button></div>
+      <div class="muted">The connected account must be the LLC controller (admin) to whitelist and mint.</div>
+    </section>
+
+    <section class="section">
+      <h2>Exchange — List & Trade (KYC-gated)</h2>
+      <div class="row"><input id="tokenAddrInput" placeholder="Token address (auto from issue)" /></div>
+      <div class="row"><button id="btn-ex-list">List on Exchange</button></div>
+      <div class="row"><input id="exKycAInput" placeholder="Trader address to KYC" /><input id="exKycBInput" placeholder="Recipient address to KYC" /><button id="btn-ex-kyc">Set Exchange KYC</button></div>
+      <div class="row"><input id="approveAmtInput" placeholder="Approve amount (ether units)" /><button id="btn-approve">Approve Exchange</button></div>
+      <div class="row"><input id="tradeToInput" placeholder="Trade recipient address" /><input id="tradeAmtInput" placeholder="Trade amount (ether units)" /><button id="btn-trade">Trade</button></div>
+      <div class="muted">Exchange operator must match the account that deployed the exchange to run listing and KYC actions.</div>
+    </section>
+
+    <section class="section">
+      <h2>Logs</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

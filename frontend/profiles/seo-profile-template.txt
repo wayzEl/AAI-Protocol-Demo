@@ -1,0 +1,59 @@
+AAI PROFILE SEO TEMPLATE
+========================
+
+BASIC INFORMATION
+-----------------
+Full Name: [e.g., Eric Lunani]
+Job Title: [e.g., Chief Architect]
+Short Bio (1-2 sentences): [Brief description for meta description]
+
+STRUCTURED DATA FIELDS
+----------------------
+Primary Organization: [e.g., AAI]
+Secondary Organizations/Affiliations: [e.g., Hurman Group, Verichain Ltd]
+Areas of Expertise (3-5 keywords): [e.g., Fintech, Biometric payment systems, Frontier technology]
+Education Institutions: [e.g., University of London, Yale School of Management]
+Location: [e.g., Nairobi, Kenya]
+
+EXTERNAL PROFILES & LINKS
+-------------------------
+LinkedIn URL: [https://www.linkedin.com/in/username]
+Twitter/X URL: [https://x.com/username]
+Company Website: [https://company.com]
+Personal Website: [https://personalsite.com]
+Other Professional Profiles: [Crunchbase, organization bio pages, etc.]
+
+IMAGE & MEDIA
+-------------
+Profile Image Filename: [e.g., eric-lunani.jpg]
+Image Alt Text: [e.g., Portrait of Eric Lunani, Chief Architect at AAI]
+Preferred Image Size: [Minimum 320x320, recommended 600-1200px wide]
+
+META TAGS
+---------
+Page Title: [Name – Job Title | AAI]
+Meta Description (150-160 chars): [Compelling description including name, role, key achievements]
+Focus Keywords: [2-3 main keywords for this person]
+
+CONTENT SECTIONS
+---------------
+Key Achievements: [Notable accomplishments, awards, recognitions]
+Professional Experience: [Current and previous roles]
+Education & Certifications: [Degrees, certifications, professional memberships]
+Publications/Media: [Articles, interviews, speaking engagements]
+Notable Projects: [Major projects or initiatives led]
+
+AUTHORITY BUILDING
+-----------------
+News Mentions: [Links to news articles mentioning this person]
+Speaking Engagements: [Conferences, events where they've spoken]
+Board Positions: [Current board memberships or advisory roles]
+Industry Recognition: [Awards, "Top X" lists, professional honors]
+
+NOTES
+-----
+- Use consistent name format across all platforms
+- Ensure all external links are active and point to correct profiles
+- Update regularly to maintain accuracy
+- When deployed, replace localhost URLs with production domain
+- Validate structured data using Google's Rich Results Test
